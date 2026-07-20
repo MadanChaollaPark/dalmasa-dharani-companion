@@ -1,7 +1,8 @@
 {
   "name": "dalmasa-dharani-companion",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "달마사 신묘장구대다라니 천일대정진 디지털 컴패니언",
   "type": "module",
   "scripts": {
     "dev": "vite",
