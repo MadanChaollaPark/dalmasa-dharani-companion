@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #8b2635;
+  --color-brand-dark: #6b1c28;
+  --color-brand-light: #a33a4a;
+  --color-gold: #c4a35a;
+  --color-gold-light: #d4b86e;
+  --color-gold-dark: #a88a42;
+  --color-cream: #faf6f1;
+  --color-cream-dark: #f0e9df;
+  --color-ink: #2c2416;
+  --color-ink-muted: #5c5346;
+  --color-ink-soft: #8a8070;
+  --font-sans: "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif KR", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-brand) 25%, transparent);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .card {
+    @apply rounded-2xl border border-gold/20 bg-white shadow-sm;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5
+      text-sm font-semibold text-white transition
+      hover:bg-brand-dark focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gold/40
+      bg-white px-5 py-2.5 text-sm font-semibold text-ink transition
+      hover:border-gold hover:bg-cream focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-2.5
+      text-sm font-semibold text-ink transition
+      hover:bg-gold-dark focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-50;
+  }
+
+  .section-title {
+    @apply font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl;
+  }
+
+  .section-sub {
+    @apply mt-2 text-ink-muted;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-ink
+      placeholder:text-ink-soft transition
+      focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
+  }
+
+  .label-field {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body {
+    background: white;
+  }
+}
